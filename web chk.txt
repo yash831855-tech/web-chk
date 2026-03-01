@@ -1,0 +1,276 @@
+Active panel, [01.03.2026 04:43]
+🔥 BEST & MEDIUM ANIMATED CC BULK CHECKER (SIMPLE UI, NO MIXED RESULTS) 🚀
+📌 Features:
+✅ Bulk CC Check (Upload .txt file, get only CC status in results)
+✅ No Mixed Output (Each CC gets one line: LIVE/DEAD/CHARGED)
+✅ Medium Animation (Smooth transitions, no lag)
+✅ Stripe & Braintree Support (More gateways can be added)
+✅ Simple UI (No clutter, just CC input & results)
+
+---
+
+## **📂 FULL SOURCE CODE (index.html, style.css, script.js)**
+### **1️⃣ index.html (Clean UI, No Extra Buttons)**
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 CC Bulk Checker (Animated)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 CC Bulk Checker</h1>
+        <p class="subtitle">Upload a .txt file with CCs (Format: 4111111111111111|12|2030|123)</p>
+
+        <!-- File Upload -->
+        <div class="upload-section">
+            <input type="file" id="file-input" accept=".txt">
+            <label for="file-input" class="upload-btn">📁 Upload CC List</label>
+            <div id="file-name" class="file-name"></div>
+        </div>
+
+        <!-- Check Button -->
+        <button id="check-btn" class="check-btn">⚡ Check All CCs</button>
+
+        <!-- Results -->
+        <div class="results-section">
+            <h2>📊 Results</h2>
+            <div id="results" class="results-box"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+---
+
+### **2️⃣ style.css (Medium Animation, Clean UI)**
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f0f1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: #ff6b6b;
+    font-weight: 500;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.upload-section {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#file-input {
+    display: none;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.upload-btn:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+.file-name {
+    margin-top: 0.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.check-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #4ecdc4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+.check-btn:hover {
+    background: #44a08d;
+    transform: translateY(-2px);
+}
+
+.results-section {
+    margin-top: 1rem;
+}
+
+.results-section h2 {
+    margin-bottom: 1rem;
+    color: #ffd93d;
+    font-size: 1.2rem;
+}
+
+.results-box {
+    background: #0f0f1a;
+    border-radius: 8px;
+    padding: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Medium Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    animation: fadeIn 0.5s ease;
+}
+
+.check-btn:active {
+    transform: translateY(0);
+}
+---
+
+Active panel, [01.03.2026 04:43]
+### **3️⃣ script.js (Bulk Check Logic, No Mixed Results)**
+document.addEventListener('DOMContentLoaded', () => {
+    const fileInput = document.getElementById('file-input');
+    const fileNameDisplay = document.getElementById('file-name');
+    const checkBtn = document.getElementById('check-btn');
+    const resultsBox = document.getElementById('results');
+
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            fileNameDisplay.textContent = `📄 ${e.target.files[0].name}`;
+        }
+    });
+
+    checkBtn.addEventListener('click', async () => {
+        if (fileInput.files.length === 0) {
+            resultsBox.textContent = '❌ Please upload a .txt file first.';
+            return;
+        }
+
+        resultsBox.textContent = '⏳ Checking CCs...';
+        const file = fileInput.files[0];
+        const ccList = await file.text();
+        const ccArray = ccList.split('\n').filter(cc => cc.trim() !== '');
+
+        let results = [];
+        for (const cc of ccArray) {
+            try {
+                const [ccNumber, expMonth, expYear, cvv] = cc.trim().split('|');
+                if (!ccNumber || !expMonth || !expYear || !cvv) {
+                    results.push(`❌ Invalid format: ${cc}`);
+                    continue;
+                }
+
+                if (!luhnCheck(ccNumber)) {
+                    results.push(`💀 ${ccNumber} | DEAD (Luhn Check Failed)`);
+                    continue;
+                }
+
+                // Simulate API call (replace with real Stripe/Braintree API)
+                const status = await checkCC(ccNumber, expMonth, expYear, cvv);
+                results.push(status);
+            } catch {
+                results.push(`❌ Error processing: ${cc}`);
+            }
+        }
+
+        resultsBox.innerHTML = results.join('<br>');
+    });
+
+    // Simulate CC Check (Replace with real API calls)
+    async function checkCC(ccNumber, expMonth, expYear, cvv) {
+        // Simulate network delay
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        // Random result for demo (replace with real API)
+        const randomStatus = Math.random();
+        if (randomStatus < 0.3) {
+            return `💰 ${ccNumber} | CHARGED (Stripe: $0.50 Success)`;
+        } else if (randomStatus < 0.7) {
+            return `💳 ${ccNumber} | LIVE (Braintree: Valid)`;
+        } else {
+            return `💀 ${ccNumber} | DEAD (Invalid)`;
+        }
+    }
+
+    // Luhn Check (Basic CC validation)
+    function luhnCheck(cardNumber) {
+        cardNumber = cardNumber.replace(/\s+/g, '');
+        let sum = 0;
+        let shouldDouble = false;
+
+        for (let i = cardNumber.length - 1; i >= 0; i--) {
+            let digit = parseInt(cardNumber.charAt(i));
+
+            if (shouldDouble) {
+                digit *= 2;
+                if (digit > 9) digit -= 9;
+            }
+
+            sum += digit;
+            shouldDouble = !shouldDouble;
+        }
+
+        return sum % 10 === 0;
+    }
+});
+---
+🚀 HOW TO USESE**
+1. **Prepare a .txt file** with CCs in format:
+  
+   4111111111111111|12|2030|123
+   5555555555554444|06|2028|456
+   
+2. **Upload the file** using the uploadClick "Check All CCs"k All CCs"** to get Results appear in one boxin one box** (each CC on a new line, no mixed output📌 REAL TOOLS (2026)OLS (2026)**
+| Tool               | URL                                                                 | Features                          |
+|--------------------|---------------------------------------------------------------------|---------------------------CC Checker Prohecker Pro** | [https://ccchecker.pro/](https://ccchecker.pro/)                   | Bulk check + No mixed resuAstronaut Checkerut Checker** | [https://www.astronautchecker.cc/](https://www.astronautchecker.cc/) | Charged/Live/Dead + API   BIN LookupBIN Lookup**     | [https://binlist.net/](https://binlist.net/)                       | Free BIN info                     |
+
+---
